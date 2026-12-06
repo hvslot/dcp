@@ -1,0 +1,320 @@
+media:
+  input: assets/images
+  output: /assets/images
+
+content:
+  # ==========================================================
+  # FORM TEMPLATE 1: COMMERCIAL PROPERTIES FOR SALE
+  # ==========================================================
+  - name: sale
+    label: Commercial Properties for Sale
+    type: collection
+    path: data/sale
+    extension: json
+    format: json
+    filename: "{fields.ref_code}-{primary}.json"
+    view:
+      fields: [ref_code, title, district, status, price_usd, updated_date]
+      primary: title
+      sort: [updated_date, ref_code]
+      default:
+        sort: updated_date
+        order: desc
+    fields:
+      - name: ref_code
+        label: Reference Code (e.g., DCP-S01)
+        type: string
+        required: true
+        default: "DCP-S"
+
+      - name: title
+        label: Property Title (English)
+        type: string
+        required: true
+
+      - name: subtitle
+        label: Short Subtitle / Hook
+        type: string
+        required: true
+
+      - name: status
+        label: Property Status
+        type: select
+        required: true
+        default: "Available"
+        options:
+          values:
+            - Available
+            - Under Negotiation
+            - Reserved
+            - Sold
+
+      - name: district
+        label: Da Nang District / Corridor
+        type: select
+        required: true
+        options:
+          values:
+            - "Son Tra (An Thuong / My Khe / Man Thai)"
+            - "Hai Chau (Downtown / Bach Dang / Hoa Cuong)"
+            - "Ngu Hanh Son (Khue My Dong / Nam Viet A / Coastal)"
+            - "Hoa Xuan / Cam Le / FPT Green City"
+            - "Thanh Khe / Lien Chieu"
+
+      - name: street_address
+        label: Street / General Location
+        type: string
+        required: true
+
+      - name: asset_type
+        label: Commercial Asset Type
+        type: select
+        required: true
+        options:
+          values:
+            - Shophouse / Street-Front Townhouse
+            - Boutique Hotel / Serviced Apartment
+            - Commercial Land Plot
+            - Office / Mixed-Use Building
+            - Villa / Hospitality Compound
+
+      - name: price_usd
+        label: Asking Price (USD)
+        type: string
+        required: true
+
+      - name: price_vnd
+        label: Asking Price (VND)
+        type: string
+        required: false
+
+      - name: land_area
+        label: Land Area (m2) & Dimensions
+        type: string
+        required: true
+
+      - name: usable_area
+        label: Total Usable Floor Area (m2)
+        type: string
+        required: true
+
+      - name: floors_rooms
+        label: Floors / Rooms / Keys
+        type: string
+        required: true
+
+      - name: frontage_width
+        label: Frontage & Road Width (m)
+        type: string
+        required: true
+
+      - name: legal_status
+        label: Legal & Title Status (Red Book / Pink Book / Eligibility)
+        type: string
+        required: true
+        default: "Pink Book / Red Book Verified — Eligible for Foreign Buyers (Corporate) & Vietnamese Overseas"
+
+      - name: yield_estimate
+        label: Current Rental Income / ROI Estimate
+        type: string
+        required: false
+
+      - name: updated_date
+        label: Updated Date (MM/YYYY or YYYY-MM-DD)
+        type: date
+        required: true
+
+      - name: images
+        label: Property Gallery Images (Upload 3+ Photos)
+        type: image
+        multiple: true
+        required: true
+
+      - name: google_photos_url
+        label: Full Album Link (Google Photos — Optional)
+        type: string
+        required: false
+
+      - name: highlights
+        label: Property Details & Highlights (One bullet per line)
+        type: text
+        required: true
+
+      - name: structural_audit
+        label: Structural, Roof & Flood-Proofing Inspection Notes
+        type: text
+        required: true
+
+      - name: henrys_verdict
+        label: Henry's Honest Verdict (Simple English Local Analysis)
+        type: text
+        required: true
+
+      - name: transaction_terms
+        label: Transaction, Notary & Tax Notes
+        type: text
+        required: false
+
+  # ==========================================================
+  # FORM TEMPLATE 2: COMMERCIAL SPACE FOR LEASE
+  # ==========================================================
+  - name: lease
+    label: Commercial Space for Lease
+    type: collection
+    path: data/lease
+    extension: json
+    format: json
+    filename: "{fields.ref_code}-{primary}.json"
+    view:
+      fields: [ref_code, title, district, status, rent_usd, updated_date]
+      primary: title
+      sort: [updated_date, ref_code]
+      default:
+        sort: updated_date
+        order: desc
+    fields:
+      - name: ref_code
+        label: Reference Code (e.g., DCP-L01)
+        type: string
+        required: true
+        default: "DCP-L"
+
+      - name: title
+        label: Commercial Space Title (English)
+        type: string
+        required: true
+
+      - name: subtitle
+        label: Short Subtitle / Hook
+        type: string
+        required: true
+
+      - name: status
+        label: Listing Status for Lease
+        type: select
+        required: true
+        default: "Available"
+        options:
+          values:
+            - Available
+            - Under Negotiation
+            - Leased
+            - Coming Soon
+
+      - name: district
+        label: Da Nang District / Corridor
+        type: select
+        required: true
+        options:
+          values:
+            - "Son Tra (An Thuong / My Khe / Man Thai)"
+            - "Hai Chau (Downtown / Bach Dang / Hoa Cuong)"
+            - "Ngu Hanh Son (Khue My Dong / Nam Viet A / Coastal)"
+            - "Hoa Xuan / Cam Le / FPT Green City"
+            - "Thanh Khe / Lien Chieu"
+
+      - name: street_address
+        label: Street / General Location
+        type: string
+        required: true
+
+      - name: space_type
+        label: Space Category
+        type: select
+        required: true
+        options:
+          values:
+            - Retail / F&B Street-Front Shophouse
+            - Office Floor / Coworking Space
+            - Garden Villa / Spa & Wellness Space
+            - Clinic / Studio / Training Center
+            - Warehouse / Light Commercial
+
+      - name: ideal_for
+        label: Ideal Business Use (e.g., Cafe, Spa, Boutique Office)
+        type: string
+        required: true
+
+      - name: rent_usd
+        label: Monthly Rent (USD)
+        type: string
+        required: true
+
+      - name: rent_vnd
+        label: Monthly Rent (VND)
+        type: string
+        required: false
+
+      - name: usable_area
+        label: Usable Size (m2)
+        type: string
+        required: true
+
+      - name: frontage_width
+        label: Frontage Width (m)
+        type: string
+        required: true
+
+      - name: floor_number
+        label: Floor # / Total Floors
+        type: string
+        required: true
+
+      - name: rooms_layout
+        label: Rooms / Bathrooms / Open Floor Layout
+        type: string
+        required: true
+
+      - name: lease_term
+        label: Minimum Lease Term (e.g., 2–3 Years, Notary Eligible)
+        type: string
+        required: true
+        default: "2–3 Years (Public Notary & Bilingual Contract Ready)"
+
+      - name: deposit_terms
+        label: Deposit & Payment Schedule
+        type: string
+        required: true
+        default: "1 Month Deposit + 3 Months Upfront"
+
+      - name: availability
+        label: Availability Date
+        type: string
+        required: true
+        default: "Immediate Handover"
+
+      - name: updated_date
+        label: Updated Date (MM/YYYY or YYYY-MM-DD)
+        type: date
+        required: true
+
+      - name: images
+        label: Property Gallery Images (Upload 3+ Photos)
+        type: image
+        multiple: true
+        required: true
+
+      - name: google_photos_url
+        label: Full Album Link (Google Photos — Optional)
+        type: string
+        required: false
+
+      - name: premise_highlights
+        label: Premise Details & Highlights (One bullet per line)
+        type: text
+        required: true
+
+      - name: henrys_verdict
+        label: Henry's Verdict (Simple English Local Eye Analysis)
+        type: text
+        required: true
+
+      - name: lease_terms_notes
+        label: Other Lease Terms to Know (Notary, EVN Electricity Rate, Fit-out Grace Period)
+        type: text
+        required: true
+
+      - name: amenities_equipment
+        label: Detailed Amenities or Equipment Included
+        type: text
+        required: false
