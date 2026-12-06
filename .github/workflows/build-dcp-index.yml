@@ -1,0 +1,54 @@
+name: Build DCP Sale & Lease Listing Indexes
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/sale/*.json"
+      - "data/lease/*.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generate sale-index.json and lease-index.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+
+            function buildIndex(dir, outFile) {
+              fs.mkdirSync(dir, { recursive: true });
+              const files = fs.readdirSync(dir).filter(f => f.endsWith(".json"));
+              const items = files.map(f => {
+                const raw = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+                return { ...raw, _file: `${dir}/${f}` };
+              });
+              fs.writeFileSync(outFile, JSON.stringify(items, null, 2));
+              console.log(`Wrote ${items.length} items to ${outFile}`);
+            }
+
+            buildIndex("data/sale", "data/sale-index.json");
+            buildIndex("data/lease", "data/lease-index.json");
+          '
+
+      - name: Commit updated index files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/sale-index.json data/lease-index.json
+          git diff --staged --quiet || git commit -m "chore: update DCP sale and lease listing indexes"
+          git push
